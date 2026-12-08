@@ -18,14 +18,14 @@ describe("portable social share links", () => {
     const shareUrl = createProjectShareUrl(project, "https://iloveemoji.example");
     const url = new URL(shareUrl);
 
-    expect(url.pathname).toBe("/editor");
+    expect(url.pathname).toBe("/view");
     expect(url.searchParams.has("projectId")).toBe(false);
     expect(url.searchParams.get("name")).toBe(project.name);
     expect(url.searchParams.get("layers")).toBe(JSON.stringify(project.elements));
   });
 
   it("creates direct links for common social platforms with the portable URL", () => {
-    const shareUrl = "https://iloveemoji.example/editor?emoji=%F0%9F%A5%B9";
+    const shareUrl = "https://iloveemoji.example/view?emoji=%F0%9F%A5%B9";
     const links = createSocialShareLinks(shareUrl, "Soft launch");
     const xLink = new URL(links.find((link) => link.id === "x")?.href ?? "");
     const whatsappLink = new URL(links.find((link) => link.id === "whatsapp")?.href ?? "");

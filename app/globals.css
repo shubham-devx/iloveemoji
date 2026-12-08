@@ -2062,6 +2062,59 @@ button:disabled {
   background-position: 0 0, 0 12px, 12px -12px, -12px 0;
 }
 
+.studio-presentation {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.studio-presentation > :not(.studio-workspace-grid),
+.studio-presentation .studio-workspace-grid > :not(.studio-canvas-panel),
+.studio-presentation .studio-canvas-panel > :not(.studio-canvas-stage) {
+  display: none !important;
+}
+
+.studio-presentation:not(.studio-presentation-ready) .studio-workspace-grid {
+  visibility: hidden;
+}
+
+.studio-presentation .studio-workspace-grid {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.studio-presentation .studio-canvas-panel {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  background: #070b17;
+}
+
+.studio-presentation .studio-canvas-stage {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: #070b17;
+}
+
+.studio-presentation .studio-canvas-layer {
+  pointer-events: none;
+  cursor: default !important;
+}
+
+.studio-presentation .studio-canvas-layer-selected::after,
+.studio-presentation .studio-canvas-selection-label {
+  display: none;
+}
+
 .studio-canvas-wrap {
   position: relative;
   flex: 0 0 auto;

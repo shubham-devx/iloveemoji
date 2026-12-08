@@ -25,6 +25,7 @@ export function createProjectShareUrl(project: EmojiProject, origin: string): st
     throw new ShareLinkError(error instanceof Error ? error.message : "Could not create a share link.");
   }
 
+  url.pathname = "/view";
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new ShareLinkError("Share links require an HTTP or HTTPS website.");
   }

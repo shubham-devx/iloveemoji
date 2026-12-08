@@ -221,7 +221,7 @@ function InspectorAccordion({
   );
 }
 
-export function Studio() {
+export function Studio({ presentation = false }: { presentation?: boolean }) {
   const [state, dispatch] = useReducer(editorReducer, INITIAL_PROJECT, createEditorState);
   const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<AssetTab>("emoji");
@@ -269,8 +269,8 @@ export function Studio() {
   const activeElement = selectedElements[selectedElements.length - 1] ?? null;
   const selectionLocked = selectedElements.some((element) => element.locked);
   const baseScale = Math.min(
-    Math.max(100, stageSize.width - 80) / canvas.width,
-    Math.max(160, stageSize.height - 155) / canvas.height,
+    Math.max(100, stageSize.width - (presentation ? 32 : 80)) / canvas.width,
+    Math.max(160, stageSize.height - (presentation ? 32 : 155)) / canvas.height,
     1,
   );
   const renderScale = baseScale * zoom;
@@ -415,7 +415,7 @@ export function Studio() {
     let disposed = false;
     async function hydrateEditor() {
       const params = new URLSearchParams(window.location.search);
-      const projectId = params.get("projectId");
+      const projectId = presentation ? null : params.get("projectId");
       if (projectId) {
         try {
           if (!isSafeId(projectId)) throw new Error("Invalid project identifier.");
@@ -479,11 +479,13 @@ export function Studio() {
           updatedAt: Date.now(),
         };
         dispatch({ type: "load-project", project });
-        try {
-          const recovery = await recover("untitled");
-          if (!disposed && recovery) setRecoveryPrompt({ project: recovery.project, savedAt: recovery.savedAt });
-        } catch (error) {
-          if (!disposed) notify(error instanceof Error ? error.message : "Could not check for a recovery draft.");
+        if (!presentation) {
+          try {
+            const recovery = await recover("untitled");
+            if (!disposed && recovery) setRecoveryPrompt({ project: recovery.project, savedAt: recovery.savedAt });
+          } catch (error) {
+            if (!disposed) notify(error instanceof Error ? error.message : "Could not check for a recovery draft.");
+          }
         }
       }
       if (!disposed) setHydrated(true);
@@ -491,10 +493,10 @@ export function Studio() {
 
     void hydrateEditor();
     return () => { disposed = true; };
-  }, [createProjectId, load, markProjectRecent, notify, recover]);
+  }, [createProjectId, load, markProjectRecent, notify, presentation, recover]);
 
   useEffect(() => {
-    if (!hydrated || recoveryPrompt || saveState !== "unsaved" || revisionRef.current === 0) return;
+    if (presentation || !hydrated || recoveryPrompt || saveState !== "unsaved" || revisionRef.current === 0) return;
     const revision = revisionRef.current;
     if (lastAutoSaveAttemptRef.current === revision) return;
     const timer = window.setTimeout(() => {
@@ -504,10 +506,10 @@ export function Studio() {
       }
     }, 850);
     return () => window.clearTimeout(timer);
-  }, [hydrated, persistProject, recoveryPrompt, saveState, state]);
+  }, [hydrated, persistProject, presentation, recoveryPrompt, saveState, state]);
 
   useEffect(() => {
-    if (!hydrated || recoveryPrompt || saveState !== "unsaved" || revisionRef.current === 0) return;
+    if (presentation || !hydrated || recoveryPrompt || saveState !== "unsaved" || revisionRef.current === 0) return;
     const revision = revisionRef.current;
     if (lastRecoveryAttemptRef.current === revision) return;
     const timer = window.setTimeout(() => {
@@ -521,7 +523,7 @@ export function Studio() {
       });
     }, 6000);
     return () => window.clearTimeout(timer);
-  }, [hydrated, notify, recoveryPrompt, saveRecovery, saveState, state]);
+  }, [hydrated, notify, presentation, recoveryPrompt, saveRecovery, saveState, state]);
 
   useEffect(() => {
     if (playhead.get() >= timelineDuration * 1000) playhead.set(0);
@@ -546,6 +548,7 @@ export function Studio() {
   }, []);
 
   useEffect(() => {
+    if (presentation) return;
     function handleShortcuts(event: KeyboardEvent) {
       const target = event.target;
       const isEditingText = target instanceof HTMLElement &&
@@ -590,7 +593,7 @@ export function Studio() {
 
     window.addEventListener("keydown", handleShortcuts);
     return () => window.removeEventListener("keydown", handleShortcuts);
-  }, [notify, state.clipboard.length, state.elements, state.selectedIds]);
+  }, [notify, presentation, state.clipboard.length, state.elements, state.selectedIds]);
 
   function chooseEmoji(emoji: string) {
     addElement("emoji", emoji);
@@ -753,7 +756,7 @@ export function Studio() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="editor-studio">
+      <main className={`editor-studio${presentation ? ` studio-presentation${hydrated ? " studio-presentation-ready" : ""}` : ""}`}>
         <header className="studio-topbar">
           <div className="flex items-center gap-2.5">
             <Link className="mimo-brand !text-lg" href="/" aria-label="Home" title="Home">
@@ -1363,10 +1366,10 @@ export function Studio() {
                           zIndex: state.elements.findIndex((item) => item.id === element.id) + 1,
                           cursor: element.locked ? "not-allowed" : "grab",
                         }}
-                        role="button"
-                        tabIndex={0}
+                        role={presentation ? "img" : "button"}
+                        tabIndex={presentation ? -1 : 0}
                         aria-label={`${layerName(element)} layer`}
-                        aria-pressed={selected}
+                        aria-pressed={presentation ? undefined : selected}
                         onPointerDown={(event) => startDragging(event, element)}
                         onPointerMove={continueDragging}
                         onPointerUp={endDragging}

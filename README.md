@@ -89,7 +89,7 @@ Use the regular editor tools for further customization, or use **Export** to cho
 
 - Export a still PNG, a self-contained animated SVG, or project JSON.
 - Import project JSON and restore validated project data.
-- Share a URL that restores editor starting settings.
+- Share a URL that opens the composition in a clean, view-only presentation without editor controls.
 - Browser downloads are generated locally; no upload service is required.
 - PNG and animated SVG downloads were observed in an earlier local browser check. JSON download/import was not confirmed in that check and should be tested before calling all download flows verified.
 
