@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useMotionValueEvent, type MotionValue } from "motion/react";
 import { getAnimationTracks, sampleAnimationTracks } from "@/lib/animation-engine";
 import { isParticleEffectType, MAX_TOTAL_PARTICLES } from "@/lib/visual-effects";
-import type { EditorElement, VisualEffectConfig, VisualEffectType } from "@/types/editor";
+import type { EditorElement, VisualEffectConfig } from "@/types/editor";
 
 type Particle = {
   elementId: string;

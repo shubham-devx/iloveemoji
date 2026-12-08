@@ -2611,6 +2611,9 @@ button:disabled {
 }
 
 @media (max-width: 720px) {
+  .landing-nav-actions > a:first-child {
+    display: none;
+  }
   .dashboard-topbar .app-topbar-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -2670,7 +2673,9 @@ button:disabled {
     max-width: 100%;
     margin-left: 0;
     justify-content: flex-start;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: visible;
   }
   .studio-canvas-stage {
     align-items: flex-start;
@@ -2685,6 +2690,16 @@ button:disabled {
   .templates-grid-4,
   .dash-cards-grid {
     grid-template-columns: 1fr;
+  }
+  .filter-pill-row {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 400px) {
+  .landing-header-inner > .mimo-brand > span:last-child {
+    display: none;
   }
 }
 
