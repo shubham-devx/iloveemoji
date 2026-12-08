@@ -756,20 +756,21 @@ export function Studio() {
       <main className="editor-studio">
         <header className="studio-topbar">
           <div className="flex items-center gap-2.5">
-            <Link className="mimo-brand !text-lg" href="/dashboard" aria-label="iloveemoji workspace">
+            <Link className="mimo-brand !text-lg" href="/" aria-label="Home" title="Home">
               <span className="mimo-brand-mark !h-8 !w-8 !rounded-lg">
                 <Sparkles size={16} />
               </span>
-              <span className="hidden sm:inline">
+              <span className="hidden xl:inline">
                 iloveemoji<span className="mimo-brand-dot">.</span>
               </span>
             </Link>
 
-            <div className="hidden lg:flex items-center gap-1 ml-2">
-              <Link className="pill-nav-link !py-1.5 !px-3" href="/dashboard" aria-label="Back to dashboard">
-                <ArrowLeft size={14} /> Workspace
+            <div className="flex items-center gap-1 ml-1">
+              <Link className="pill-nav-link !py-1.5 !px-2.5" href="/dashboard" aria-label="Back to workspace" title="Back to workspace">
+                <ArrowLeft size={14} />
+                <span className="hidden sm:inline">Workspace</span>
               </Link>
-              <Link className="pill-nav-link !py-1.5 !px-3" href="/library">
+              <Link className="pill-nav-link !py-1.5 !px-3 hidden xl:inline-flex" href="/library">
                 <Layers3 size={14} /> Library
               </Link>
             </div>
@@ -832,6 +833,15 @@ export function Studio() {
             >
               <Share2 size={14} />
               <span className="hidden md:inline">Share</span>
+            </button>
+
+            <button
+              className="btn-aurora !min-h-[34px] !px-3 !text-xs"
+              onClick={() => void handleExport("png")}
+              aria-label="Download a PNG quickly"
+            >
+              <ArrowDownToLine size={14} />
+              <span>Quick PNG</span>
             </button>
 
             <div className="relative">
@@ -1551,7 +1561,22 @@ export function Studio() {
                   const spans = resolveAnimationTimeline(tracks, element.animationMode ?? "simultaneous");
                   return (
                     <div className="studio-timeline-row" key={element.id}>
-                      <span className="studio-timeline-layer-name">{layerName(element)}</span>
+                      <div className="studio-timeline-layer">
+                        <span className="studio-timeline-layer-name">{layerName(element)}</span>
+                        <button
+                          className="studio-timeline-layer-delete"
+                          type="button"
+                          disabled={element.locked}
+                          onClick={() => {
+                            send({ type: "select", id: element.id });
+                            send({ type: "delete-selected" });
+                          }}
+                          aria-label={`Delete ${layerName(element)} layer`}
+                          title={element.locked ? "Unlock this layer to delete it" : `Delete ${layerName(element)}`}
+                        >
+                          <X size={13} />
+                        </button>
+                      </div>
                       <div className="studio-timeline-lane">
                         {spans.map(({ track, start, duration }) => {
                           const left = Math.min(100, (start / timelineDuration) * 100);

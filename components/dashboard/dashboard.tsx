@@ -250,17 +250,23 @@ export function Dashboard() {
     }
   }
 
-  function surpriseMe() {
+  function autoCreateEmoji() {
     const template = EMOJI_TEMPLATES[Math.floor(Math.random() * EMOJI_TEMPLATES.length)];
-    router.push(templateHref(template));
+    void createAndOpen({
+      ...INITIAL_PROJECT,
+      name: template.name,
+      emoji: template.emoji,
+      background: template.background,
+      animation: template.animation,
+    });
   }
 
   return (
     <MotionConfig reducedMotion="user">
       <main className="aurora-bg min-h-screen" id="dashboard-top">
-        <header className="app-topbar">
+        <header className="app-topbar dashboard-topbar">
           <div className="app-topbar-inner">
-            <Link className="mimo-brand" href="/" aria-label="iloveemoji home">
+            <Link className="mimo-brand" href="/" aria-label="Home" title="Home">
               <span className="mimo-brand-mark">
                 <Sparkles size={17} />
               </span>
@@ -313,11 +319,11 @@ export function Dashboard() {
               )}
             </div>
 
-            <button type="button" className="btn-glass" onClick={() => importRef.current?.click()}>
+            <button type="button" className="btn-glass" onClick={() => importRef.current?.click()} aria-label="Import project JSON">
               <Upload size={15} /> <span className="hidden sm:inline">Import JSON</span>
             </button>
             <input ref={importRef} className="sr-only" type="file" accept=".json,application/json" onChange={(event) => void importProject(event.target.files?.[0])} aria-label="Import an iloveemoji project JSON file" />
-            <button type="button" className="btn-aurora" onClick={() => void createAndOpen()}>
+            <button type="button" className="btn-aurora" onClick={() => void createAndOpen()} aria-label="New project">
               <Plus size={16} />
               <span className="hidden sm:inline">New project</span>
             </button>
@@ -386,13 +392,13 @@ export function Dashboard() {
               <ArrowUpRight size={16} className="text-slate-400" />
             </button>
 
-            <button type="button" className="quick-action-tile" onClick={surpriseMe}>
+            <button type="button" className="quick-action-tile" onClick={autoCreateEmoji}>
               <span className="quick-action-badge bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
-                <Sparkles size={19} />
+                <WandSparkles size={19} />
               </span>
               <span className="flex-1 min-w-0">
-                <b>Surprise me</b>
-                <small>Open a random mood</small>
+                <b>Auto-create emoji</b>
+                <small>Build, save, and open a random mood</small>
               </span>
               <ArrowUpRight size={16} className="text-slate-400" />
             </button>

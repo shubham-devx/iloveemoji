@@ -32,6 +32,17 @@ There is no Supabase, Firebase, PostgreSQL, mandatory authentication, or require
 
 Editor URLs can carry an initial emoji, background, animation, speed, project name, and timeline settings so a shared link can recreate a starting composition.
 
+The dashboard's **Auto-create emoji** action picks a random built-in mood, creates and saves it locally, then opens it in the editor.
+
+## Fast creation flow
+
+Visitors can create and download a ready-made animated emoji in two clicks:
+
+1. Click **Create emoji** or **Create my emoji** on the landing page to open a preconfigured animated composition.
+2. Click **Quick PNG** in the editor to download the result immediately.
+
+Use the regular editor tools for further customization, or use **Export** to choose animated SVG or project JSON.
+
 ## Implemented functionality
 
 ### Emoji library
@@ -123,30 +134,20 @@ npm test
 npm run build
 ```
 
-The test script runs the Vitest suite in `tests/`. ESLint ignores generated `.tsupgrader/` runtime-validation artifacts. There is one existing unused-import warning in `components/studio/effect-canvas.tsx`; lint exits successfully.
+The test script runs the Vitest suite in `tests/`. ESLint ignores generated `.tsupgrader/` runtime-validation artifacts. Lint exits successfully with five existing unused-variable warnings: four in `.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs` and one in `components/studio/effect-canvas.tsx`.
 
-## Current handoff status — 2026-12-07
+## Current handoff status — 2026-12-08
 
-- Public branding, route metadata, package name, user-facing import/export labels, and README use **iloveemoji**.
-- After the rename, `npm run typecheck` passed and `npm test` passed (6 test files, 21 tests). `npm run lint` passed with the warning noted above.
-- The dashboard hero now server-renders at full opacity and only animates its vertical entrance, so it remains visible if client animation code does not initialize.
-- Next.js development CSP now allows `unsafe-eval` only in development for webpack/React Refresh; production CSP does not include it. The dashboard returned HTTP 200 with visible hero markup after this change.
-- The live `/dashboard` page on port 3000 was observed showing iloveemoji branding. Another shared browser page on port 3001 still showed the old Mimo editor title; treat that as a potentially stale/different server and confirm process ownership before stopping or changing either server.
-- A production build passed before the final branding rename, but was not rerun afterward because a dev server was active and the user chose non-disruptive checks only. Run a fresh production build before deployment.
+- User-visible branding, route metadata, package name, and import/export labels use **iloveemoji**. Legacy IndexedDB, LocalStorage, and JSON format identifiers remain unchanged for compatibility.
+- Type-checking, lint, all 24 unit tests, the production build, and HTTP 200 probes for all four routes pass after the latest fixes.
+- Landing, dashboard, library, and editor layouts were checked at 320, 375, 768, 1024, and 1440 CSS pixels. No page-level horizontal overflow was observed. On narrow screens, editor actions and the canvas use their own scrollable regions.
+- Browser automation confirmed the export actions report success, but its download event was unavailable; verify actual downloaded files and JSON import in a regular browser before deployment.
 - Vercel was selected as the hosting target, but no deployment has been performed and no Vercel project link/configuration is present in this workspace.
-- The remaining verification items are a post-rename production build, JSON export/import in a browser, and a deployment from the user's authorized Vercel environment.
 
-Suggested pre-deployment sequence:
-
-1. Confirm ownership and stop the relevant development server, or use an isolated build output/worktree.
-2. Run `npm run build`.
-3. In a browser, create a temporary project, export JSON, confirm the downloaded file parses/imports, and clean up the temporary project.
-4. Deploy through the user's Vercel account (for example, `npx vercel`, then `npx vercel --prod`) and verify the deployed routes and browser-local storage behavior.
+Before deployment, verify PNG, animated SVG, and project JSON downloads and import a temporary JSON project in a regular browser. Deploy through the user's authorized Vercel environment and verify the deployed routes. Browser storage is origin-specific and device-local; projects on localhost will not automatically appear on the deployed domain or another device.
 
 Browser storage is origin-specific and device-local. Projects stored on localhost will not automatically appear on the deployed domain or another device; there is no cloud sync or account system.
 
 ## Licensing
 
 The emoji catalog contains Unicode text characters, not third-party emoji illustrations, animated images, or 3D models. Glyph appearance and font licensing are controlled by the user's platform. The locally bundled Inter variable font is licensed under SIL Open Font License 1.1. See [LICENSES.md](./LICENSES.md) and [licenses/Inter-OFL.txt](./licenses/Inter-OFL.txt).
-#   i l o v e e m o j i  
- 

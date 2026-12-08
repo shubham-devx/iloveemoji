@@ -98,8 +98,11 @@ export function LandingPage() {
 
             <div className="landing-nav-actions">
               <Link className="btn-glass" href="/dashboard">Workspace</Link>
-              <Link className="btn-aurora" href="/editor">
-                Start creating <ArrowUpRight size={15} />
+              <Link
+                className="btn-aurora"
+                href={editorHref({ ...heroVibe, speed: 1, name: "My animated emoji" })}
+              >
+                Create emoji <ArrowUpRight size={15} />
               </Link>
               <details className="landing-mobile-menu">
                 <summary aria-label="Open navigation menu">
@@ -139,11 +142,14 @@ export function LandingPage() {
               Turn your favorite reactions into animated little masterpieces. Simple to start, endlessly expressive, and ready to share anywhere.
             </p>
             <div className="hero-actions">
-              <Link className="btn-aurora" href="/dashboard">
-                Open workspace <ArrowRight size={16} />
+              <Link
+                className="btn-aurora"
+                href={editorHref({ ...heroVibe, speed: 1, name: "My animated emoji" })}
+              >
+                Create my emoji <ArrowRight size={16} />
               </Link>
-              <Link className="btn-glass" href="/editor">
-                <WandSparkles size={15} /> Jump into Editor
+              <Link className="btn-glass" href="/library">
+                <WandSparkles size={15} /> Choose an emoji
               </Link>
               <a className="btn-glass" href="#motion">
                 <Play size={14} fill="currentColor" /> Motion lab
@@ -443,28 +449,23 @@ export function LandingPage() {
         <section className="landing-section" id="how-it-works">
           <div className="section-heading">
             <div className="hero-kicker">
-              <Sparkles size={12} /> THREE SIMPLE STEPS
+              <Sparkles size={12} /> TWO SIMPLE STEPS
             </div>
             <h2>
-              Easy to start. <span>Fun to remix.</span>
+              Create fast. <span>Then make it yours.</span>
             </h2>
           </div>
 
-          <div className="steps-grid-3">
+          <div className="steps-grid-3 steps-grid-two">
             <div className="step-card">
               <span className="step-num">01</span>
-              <h3>Pick your mood</h3>
-              <p>Choose from 500+ emojis, combine multiples, or add expressive text and vector shapes.</p>
+              <h3>Create your emoji</h3>
+              <p>Tap Create my emoji to open a ready-made animated design instantly.</p>
             </div>
             <div className="step-card">
               <span className="step-num">02</span>
-              <h3>Make it move</h3>
-              <p>Stack animations, fireworks, sparkles, and glowing backdrops on a simple live timeline.</p>
-            </div>
-            <div className="step-card">
-              <span className="step-num">03</span>
-              <h3>Let it out</h3>
-              <p>Export a crisp PNG or animated SVG, or share a direct link with your friends.</p>
+              <h3>Download it</h3>
+              <p>Tap Quick PNG for an instant download, or open Export for SVG and project options.</p>
             </div>
           </div>
         </section>
@@ -476,8 +477,8 @@ export function LandingPage() {
           <h2>Make something that feels like you.</h2>
           <p>Your first animated emoji is about 30 seconds away.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link className="btn-aurora" href="/editor">
-              Open Studio Editor <ArrowRight size={16} />
+            <Link className="btn-aurora" href={editorHref({ ...heroVibe, speed: 1, name: "My animated emoji" })}>
+              Create my emoji <ArrowRight size={16} />
             </Link>
             <Link className="btn-glass" href="/library">
               Browse 500+ Emojis
@@ -501,7 +502,7 @@ export function LandingPage() {
             <Link href="/dashboard">Workspace</Link>
             <Link href="/editor">Editor</Link>
           </nav>
-          <span className="text-xs text-slate-500">© 2026 MIMO STUDIO</span>
+          <span className="text-xs text-slate-500">© 2026 iloveemoji Studio</span>
         </footer>
       </main>
     </MotionConfig>

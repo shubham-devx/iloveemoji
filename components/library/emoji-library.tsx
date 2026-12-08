@@ -142,11 +142,11 @@ export function EmojiLibrary() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="aurora-bg min-h-screen">
+      <main className="aurora-bg min-h-screen library-page">
         <header className="app-topbar">
           <div className="app-topbar-inner">
             <div className="flex items-center gap-3">
-              <Link className="btn-glass !min-h-[38px] !px-3" href="/dashboard" aria-label="Back to workspace">
+              <Link className="btn-glass !min-h-[38px] !px-3" href="/dashboard" aria-label="Back to workspace" title="Back to workspace">
                 <ArrowLeft size={16} />
                 <span className="hidden sm:inline">Workspace</span>
               </Link>

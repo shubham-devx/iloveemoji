@@ -197,6 +197,6 @@ export async function exportEmoji(project: EmojiProject, format: "svg" | "png"):
     link.download = `${sanitizeFilename(project.name, "emoji")}.${format}`;
     link.click();
   } finally {
-    URL.revokeObjectURL(downloadUrl);
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
   }
 }

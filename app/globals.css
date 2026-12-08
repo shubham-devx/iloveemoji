@@ -273,7 +273,7 @@ button:disabled {
 .landing-page {
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .landing-header {
@@ -995,6 +995,13 @@ button:disabled {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-top: 32px;
+}
+
+.steps-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 820px;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .step-card {
@@ -2276,12 +2283,45 @@ button:disabled {
   gap: 8px;
 }
 
+.studio-timeline-layer {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 3px;
+}
+
 .studio-timeline-layer-name {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--muted);
   font-size: 11px;
+}
+
+.studio-timeline-layer-delete {
+  display: grid;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.studio-timeline-layer-delete:hover:not(:disabled),
+.studio-timeline-layer-delete:focus-visible {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+}
+
+.studio-timeline-layer-delete:disabled {
+  color: #475569;
+  cursor: not-allowed;
 }
 
 .studio-timeline-lane {
@@ -2524,6 +2564,9 @@ button:disabled {
   .library-shell {
     grid-template-columns: 210px minmax(0, 1fr) 265px;
   }
+  .dashboard-topbar .app-topbar-inner > .pill-nav {
+    display: none;
+  }
 }
 
 @media (max-width: 940px) {
@@ -2568,6 +2611,44 @@ button:disabled {
 }
 
 @media (max-width: 720px) {
+  .dashboard-topbar .app-topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .dashboard-topbar .app-topbar-inner > .pill-nav {
+    display: none;
+  }
+  .dashboard-topbar .app-topbar-inner > .search-pill {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+  .dashboard-topbar .app-topbar-inner > button {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .dashboard-topbar .app-topbar-inner > button span {
+    display: none;
+  }
+  .dashboard-topbar .app-topbar-inner > .mimo-brand {
+    min-width: 0;
+  }
+  .templates-grid-4 > *,
+  .dash-cards-grid > * {
+    min-width: 0;
+  }
+  .library-page .app-topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .library-page .app-topbar-inner > .search-pill {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+  }
   .landing-header-inner .pill-nav {
     display: none;
   }
@@ -2576,6 +2657,24 @@ button:disabled {
   }
   .studio-workspace-grid {
     grid-template-columns: 1fr;
+  }
+  .studio-topbar {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+  .studio-topbar > div:last-child {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+  .studio-canvas-stage {
+    align-items: flex-start;
+    justify-content: flex-start;
   }
   .studio-dock-left {
     height: auto;
@@ -3005,4 +3104,20 @@ button:disabled {
 
 .project-action-menu-items button.project-delete-action:hover {
   background: rgba(244, 63, 94, 0.18);
+}
+
+.project-manage-card .project-action-menu-items {
+  z-index: 30;
+  border-color: rgba(167, 139, 250, 0.55);
+  background: #0b1020;
+  color: #f8fafc;
+  opacity: 1;
+}
+
+.project-manage-card .project-action-menu-items button {
+  color: #e2e8f0;
+}
+
+.project-manage-card .project-action-menu-items button.project-delete-action {
+  color: #fda4af;
 }
